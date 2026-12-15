@@ -13,19 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the sitemap dates the home page by its last commit
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Read public contribution totals
         run: node scripts/update-contributions.mjs
-      - name: Save if the numbers changed
+      - name: Refresh the sitemap (project pages and their dates)
+        run: node scripts/update-sitemap.mjs
+      - name: Save if anything changed
         run: |
-          if git diff --quiet -- data/contributions.json; then
+          if git diff --quiet -- data/contributions.json sitemap.xml robots.txt; then
             echo "No change."
             exit 0
           fi
+          msg="Update contributions chart data"
+          if ! git diff --quiet -- sitemap.xml robots.txt; then
+            if git diff --quiet -- data/contributions.json; then msg="Update sitemap"; else msg="Update contributions chart data and sitemap"; fi
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json
-          git commit -m "Update contributions chart data"
+          git add data/contributions.json sitemap.xml robots.txt
+          git commit -m "$msg"
           git push
