@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://abozaralizadeh.github.io/sitemap.xml
+Sitemap: https://abozaralizadeh.github.io/Felinquent/sitemap.xml
