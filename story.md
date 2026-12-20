@@ -22,13 +22,17 @@ the sitemap: a page it can't reach keeps its old entry.
 **The page itself.** Lighthouse already gave SEO 100, so the work went into what it measures
 around SEO:
 
-| Lighthouse, mobile (local preview) | Before | After |
+| Lighthouse, mobile, live site | Before | After (two runs) |
 |---|---|---|
-| Performance | 76 | 82–83 |
+| Performance | 80 | 94–98 |
 | Accessibility | 97 | 100 |
-| Best practices | 96 | 100 |
+| Best practices | 96 | 96* |
 | SEO | 100 | 100 |
-| First text on screen | 3.5 s | 1.8–2.4 s |
+| First text on screen | 3.4 s | 1.1–1.6 s |
+| Largest paint | 3.8 s | 2.2–2.3 s |
+
+\* The test machine couldn't reach Google Analytics, and Lighthouse counts that as a console
+error. On the local preview, where Analytics doesn't load at all, best practices went 96 → 100.
 
 - Google Fonts stopped blocking the first paint.
 - Google Analytics loads after the page, and only on the live site.
@@ -37,8 +41,8 @@ around SEO:
   is a profile: who Abozar is, the topics of the work and the other profiles online.
 
 **Challenge.** The big scroll-driven story is also the heaviest part of the page: about 1,500
-elements and scroll scenes that measure themselves. That keeps the largest paint near 3.7 seconds
-on Lighthouse's slow phone. Cutting it would mean changing the design, so it stays.
+elements and scroll scenes that measure themselves. Most of the remaining main-thread time is
+style and layout for those. Cutting it would mean changing the design, so it stays.
 
 **Still to do:** add the domain to Google Search Console and Bing Webmaster Tools and submit the
 sitemap. That needs Abozar's own browser and accounts.

@@ -61,8 +61,10 @@ before/after comparisons, since the live host adds network noise:
 CHROME_PATH=/path/to/chrome npx lighthouse http://127.0.0.1:8765/ --form-factor=mobile --output=json
 ```
 
-What is left is structural: about 1,500 DOM elements and the scroll scenes' style and layout work
-(`measure()` in site.js) keep the largest paint near 3.7 s on the slow-phone profile.
+December 2026, live site: performance 94–98, accessibility 100, best practices 96 (only because
+the test machine couldn't reach Google Analytics), SEO 100; largest paint 2.2 s. The local preview
+scores lower because `http.server` doesn't compress. What is left is structural: about 1,500 DOM
+elements and the scroll scenes' style and layout work (`measure()` in site.js).
 
 ## Gotchas
 
