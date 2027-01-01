@@ -1,6 +1,6 @@
 {
   "user": "abozaralizadeh",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "years": [
     {
       "year": 2020,
@@ -28,8 +28,12 @@
     },
     {
       "year": 2026,
-      "count": 1245
+      "count": 1283
+    },
+    {
+      "year": 2027,
+      "count": 8
     }
   ],
-  "lastYear": 1245
+  "lastYear": 1291
 }
